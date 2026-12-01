@@ -1,0 +1,36 @@
+{
+  "source": "mock_regional_health_registry_api_v1",
+  "retrieved_date": "2026-03-31",
+  "thresholds": {
+    "watch_utilization_pct": 80.0,
+    "pressure_utilization_pct": 85.0,
+    "over_capacity_pct": 100.0,
+    "pressure_demand_ratio": 1.0
+  },
+  "facilities": [
+    {
+      "standard_id": "FAC-01",
+      "official_name": "Northside Community Clinic",
+      "district": "North",
+      "aliases": ["FAC-01", "F01", "101", "Northside Clinic", "northside_clinic"]
+    },
+    {
+      "standard_id": "FAC-02",
+      "official_name": "Eastgate Health Center",
+      "district": "East",
+      "aliases": ["FAC-02", "F02", "102", "Eastgate Health", "eastgate_hc"]
+    },
+    {
+      "standard_id": "FAC-03",
+      "official_name": "Southview Primary Care",
+      "district": "South",
+      "aliases": ["FAC-03", "F03", "103", "Southview Care", "southview_pc"]
+    },
+    {
+      "standard_id": "FAC-04",
+      "official_name": "Westend Urgent Hub",
+      "district": "West",
+      "aliases": ["FAC-04", "F04", "104", "Westend Hub", "westend_hub"]
+    }
+  ]
+}

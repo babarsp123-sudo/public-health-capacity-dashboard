@@ -1,0 +1,18 @@
+=== Data Cleaning & Standardization Log ===
+[facility_capacity.csv] Loaded 15 raw rows
+  - Dropped 1 row(s) with missing capacity values
+  - Dropped 1 row(s) with non-positive capacity or rooms
+  - Removed 1 duplicate row(s)
+[staffing_visits.csv] Loaded 15 raw rows
+  - Dropped 1 row(s) with unknown site_id: ['999']
+  - Dropped 1 row(s) with negative visits or invalid staff
+  - Imputed 1 missing staff_scheduled value(s) using facility median
+  - Removed 1 duplicate row(s)
+[appointments.csv] Loaded 15 raw rows
+  - Dropped 1 row(s) with missing or invalid period
+  - Dropped 1 row(s) with negative appointment/no-show counts
+  - Imputed 1 missing no_shows value(s) using facility median
+  - Removed 1 duplicate row(s)
+
+Merged clean dataset: 12 records saved to data/cleaned_facility_data.csv
+High Pressure periods flagged: 6 out of 12

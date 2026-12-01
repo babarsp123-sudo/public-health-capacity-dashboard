@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Health Service Capacity Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>Public Health Service Capacity Dashboard</h1>
+        <p>Aggregate regional demand, staffing, and facility utilization (no individual clinical data)</p>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="flash {{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card filter-bar">
+            <form method="GET" action="{{ url_for('index') }}">
+                <label for="facility_id">Facility:</label>
+                <select name="facility_id" id="facility_id">
+                    <option value="">All Facilities</option>
+                    {% for f in facilities %}
+                        <option value="{{ f.facility_id }}" {% if selected_facility == f.facility_id %}selected{% endif %}>
+                            {{ f.facility_id }} - {{ f.facility_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="month">Month:</label>
+                <select name="month" id="month">
+                    <option value="">All Months</option>
+                    {% for m in months %}
+                        <option value="{{ m }}" {% if selected_month == m %}selected{% endif %}>{{ m }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Apply Filter</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Clear</a>
+            </form>
+
+            <form method="POST" action="{{ url_for('reset_data') }}"
+                  onsubmit="return confirm('Reset database back to the cleaned CSV files?');">
+                <button type="submit" class="btn-secondary">Reset Sample Data</button>
+            </form>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="label">Average Utilization</div>
+                <div class="value">{{ overall.avg_utilization }}%</div>
+                <div class="sub">{{ overall.total_visits }} visits / {{ overall.total_capacity }} slots</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Demand-to-Capacity Ratio</div>
+                <div class="value">{{ overall.overall_demand_ratio }}</div>
+                <div class="sub">{{ overall.total_appointments }} booked appointments total</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">High Pressure Periods</div>
+                <div class="value">{{ overall.high_pressure_count }} / {{ overall.total_records }}</div>
+                <div class="sub">
+                    {% if overall.peak_record %}
+                        Peak: {{ overall.peak_record.facility_id }} ({{ overall.peak_record.month }}) at {{ overall.peak_record.utilization_pct }}%
+                    {% else %}
+                        No records matching filter
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Capacity vs Demand &amp; Utilization Chart</h2>
+            {% if records %}
+                <div class="chart-wrap">
+                    <img src="{{ url_for('static', filename='chart.png') }}?v={{ cache_bust }}"
+                         alt="Facility Capacity and Utilization Chart">
+                </div>
+            {% else %}
+                <p>No records found for the selected filter.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Facility Summary</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Facility ID</th>
+                        <th>Facility Name</th>
+                        <th>District</th>
+                        <th>Months</th>
+                        <th>Total Capacity</th>
+                        <th>Total Visits</th>
+                        <th>Booked Demand</th>
+                        <th>Avg Utilization</th>
+                        <th>Demand / Capacity</th>
+                        <th>High Pressure Months</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in facility_summaries %}
+                    <tr>
+                        <td>{{ f.facility_id }}</td>
+                        <td>{{ f.facility_name }}</td>
+                        <td>{{ f.district }}</td>
+                        <td>{{ f.months_count }}</td>
+                        <td>{{ f.total_capacity }}</td>
+                        <td>{{ f.total_visits }}</td>
+                        <td>{{ f.total_appointments }}</td>
+                        <td>{{ f.avg_utilization }}%</td>
+                        <td>{{ f.demand_ratio }}</td>
+                        <td>{{ f.pressure_months }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Monthly Facility Records (Database)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Facility</th>
+                        <th>Month</th>
+                        <th>Rooms</th>
+                        <th>Staff</th>
+                        <th>Capacity</th>
+                        <th>Visits</th>
+                        <th>Booked</th>
+                        <th>No-Shows</th>
+                        <th>Utilization</th>
+                        <th>D/C Ratio</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in records %}
+                    <tr>
+                        <td>{{ r.id }}</td>
+                        <td>{{ r.facility_id }} ({{ r.facility_name }})</td>
+                        <td>{{ r.month }}</td>
+                        <td>{{ r.allocated_rooms }}</td>
+                        <td>{{ r.staff_scheduled }}</td>
+                        <td>{{ r.monthly_capacity }}</td>
+                        <td>{{ r.service_visits }}</td>
+                        <td>{{ r.appointments_booked }}</td>
+                        <td>{{ r.no_shows }}</td>
+                        <td>{{ r.utilization_pct }}%</td>
+                        <td>{{ r.demand_capacity_ratio }}</td>
+                        <td>
+                            {% if r.pressure_flag == 'High Pressure' %}
+                                <span class="badge badge-high">High Pressure</span>
+                            {% elif r.pressure_flag == 'Watch' %}
+                                <span class="badge badge-watch">Watch</span>
+                            {% else %}
+                                <span class="badge badge-normal">Normal</span>
+                            {% endif %}
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{{ url_for('edit_record', record_id=r.id) }}" class="btn btn-small">Edit</a>
+                            <form method="POST" action="{{ url_for('delete_record', record_id=r.id) }}"
+                                  onsubmit="return confirm('Delete {{ r.facility_id }} ({{ r.month }})?');">
+                                <button type="submit" class="btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Add New Monthly Record</h2>
+            <form method="POST" action="{{ url_for('add_record') }}">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="add_facility">Facility</label>
+                        <select name="facility_id" id="add_facility" required>
+                            {% for fid, info in facility_info.items() %}
+                                <option value="{{ fid }}">{{ fid }} - {{ info.facility_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_month">Month (YYYY-MM)</label>
+                        <input type="text" name="month" id="add_month" placeholder="2026-04" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_rooms">Allocated Rooms</label>
+                        <input type="number" name="allocated_rooms" id="add_rooms" min="1" value="8" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_staff">Staff Scheduled</label>
+                        <input type="number" name="staff_scheduled" id="add_staff" min="1" value="14" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_capacity">Monthly Capacity</label>
+                        <input type="number" name="monthly_capacity" id="add_capacity" min="1" value="600" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_visits">Service Visits</label>
+                        <input type="number" name="service_visits" id="add_visits" min="0" value="510" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_booked">Appointments Booked</label>
+                        <input type="number" name="appointments_booked" id="add_booked" min="0" value="540" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add_noshows">No-Shows</label>
+                        <input type="number" name="no_shows" id="add_noshows" min="0" value="30" required>
+                    </div>
+                </div>
+                <div style="margin-top: 12px;">
+                    <button type="submit">Add Record</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Methodology &amp; Data Limitations</h2>
+            <ul class="notes">
+                <li><strong>Key Standardization:</strong> Raw monthly CSVs used mixed facility keys (e.g., <code>FAC-01</code>, <code>101</code>, <code>Northside Clinic</code>), which were mapped to standard IDs using <code>data/mock_region_benchmarks.json</code>.</li>
+                <li><strong>Pressure Rule:</strong> Periods with utilization &ge; 85% or demand-to-capacity ratio &ge; 1.0 are flagged as <em>High Pressure</em>; 80%–84.9% is flagged as <em>Watch</em>.</li>
+                <li><strong>Data Limitations:</strong> Data uses synthetic monthly aggregates rather than daily logs, so short-term daily surges are smoothed out. Missing secondary values (one staff count and one no-show count) were filled using facility medians, and rows with negative numbers or unknown IDs were excluded during cleaning.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

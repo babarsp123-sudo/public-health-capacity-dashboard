@@ -1,0 +1,29 @@
+PUBLIC HEALTH SERVICE CAPACITY - SUMMARY REPORT
+====================================================
+Total facility-month records analyzed: 12
+Average Monthly Utilization: 83.3%
+Overall Demand-to-Capacity Ratio: 0.88
+Total Service Visits / Capacity: 6435 / 7940
+Total Appointments Booked: 7025
+High Pressure Periods Flagged: 6
+Highest Pressure Period: FAC-03 (Southview Primary Care) in 2026-02 at 103.8% utilization (D/C ratio: 1.14)
+
+--- Facility Breakdown ---
+FAC-01 (Northside Community Clinic): Avg Utilization = 89.2%, Demand/Capacity = 0.99, High Pressure Months = 2/3
+FAC-02 (Eastgate Health Center): Avg Utilization = 76.0%, Demand/Capacity = 0.82, High Pressure Months = 1/3
+FAC-03 (Southview Primary Care): Avg Utilization = 94.3%, Demand/Capacity = 1.03, High Pressure Months = 3/3
+FAC-04 (Westend Urgent Hub): Avg Utilization = 73.7%, Demand/Capacity = 0.8, High Pressure Months = 0/3
+
+--- Flagged High Pressure Periods ---
+  * 2026-01 | FAC-03 (Southview Primary Care): Visits=395, Booked=430, Capacity=420 -> Util=94.0%, D/C=1.02
+  * 2026-02 | FAC-01 (Northside Community Clinic): Visits=535, Booked=610, Capacity=580 -> Util=92.2%, D/C=1.05
+  * 2026-02 | FAC-03 (Southview Primary Care): Visits=415, Booked=455, Capacity=400 -> Util=103.8%, D/C=1.14
+  * 2026-03 | FAC-01 (Northside Community Clinic): Visits=590, Booked=650, Capacity=620 -> Util=95.2%, D/C=1.05
+  * 2026-03 | FAC-02 (Eastgate Health Center): Visits=630, Booked=670, Capacity=740 -> Util=85.1%, D/C=0.91
+  * 2026-03 | FAC-03 (Southview Primary Care): Visits=350, Booked=380, Capacity=410 -> Util=85.4%, D/C=0.93
+
+--- Data Limitations ---
+1. Synthetic/aggregate monthly counts only; daily spikes within a month are hidden.
+2. Missing staff_scheduled (1 row) and no_shows (1 row) were imputed with facility medians.
+3. Capacity assumes fixed monthly slots and does not model staff leave or emergency surges.
+4. Records with invalid negative counts or unknown facility IDs were excluded during cleaning.

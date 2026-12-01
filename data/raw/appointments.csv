@@ -1,0 +1,16 @@
+clinic_name,period,appointments_booked,no_shows
+Northside Clinic,2026-01,520,40
+Northside Clinic,,490,30
+Northside Clinic,2026-02,610,45
+Northside Clinic,2026-03,650,38
+eastgate_hc,2026-01,590,50
+eastgate_hc,2026-02,560,42
+eastgate_hc,2026-02,560,-10
+eastgate_hc,2026-03,670,35
+Southview Care,2026-01,430,28
+Southview Care,2026-02,455,30
+Southview Care,2026-03,380,
+westend_hub,2026-01,680,55
+westend_hub,2026-01,680,55
+westend_hub,2026-02,710,48
+westend_hub,2026-03,770,52

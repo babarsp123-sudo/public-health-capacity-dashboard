@@ -1,0 +1,13 @@
+facility_id,facility_name,district,month,allocated_rooms,staff_scheduled,monthly_capacity,service_visits,appointments_booked,no_shows,utilization_pct,demand_capacity_ratio,pressure_flag
+FAC-01,Northside Community Clinic,North,2026-01,8,14,600,480,520,40,80.0,0.87,Watch
+FAC-02,Eastgate Health Center,East,2026-01,10,18,750,540,590,50,72.0,0.79,Normal
+FAC-03,Southview Primary Care,South,2026-01,6,10,420,395,430,28,94.0,1.02,High Pressure
+FAC-04,Westend Urgent Hub,West,2026-01,12,20,900,620,680,55,68.9,0.76,Normal
+FAC-01,Northside Community Clinic,North,2026-02,8,13,580,535,610,45,92.2,1.05,High Pressure
+FAC-02,Eastgate Health Center,East,2026-02,10,18,720,510,560,42,70.8,0.78,Normal
+FAC-03,Southview Primary Care,South,2026-02,6,9,400,415,455,30,103.8,1.14,High Pressure
+FAC-04,Westend Urgent Hub,West,2026-02,12,19,880,660,710,48,75.0,0.81,Normal
+FAC-01,Northside Community Clinic,North,2026-03,8,14,620,590,650,38,95.2,1.05,High Pressure
+FAC-02,Eastgate Health Center,East,2026-03,10,17,740,630,670,35,85.1,0.91,High Pressure
+FAC-03,Southview Primary Care,South,2026-03,6,10,410,350,380,29,85.4,0.93,High Pressure
+FAC-04,Westend Urgent Hub,West,2026-03,12,21,920,710,770,52,77.2,0.84,Normal

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Record - Capacity Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>Edit Facility Monthly Record</h1>
+        <p>{{ record.facility_id }} - {{ record.facility_name }} ({{ record.month }})</p>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="flash {{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <h2>Update Capacity &amp; Demand Numbers</h2>
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="allocated_rooms">Allocated Rooms</label>
+                        <input type="number" name="allocated_rooms" id="allocated_rooms"
+                               min="1" value="{{ record.allocated_rooms }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="staff_scheduled">Staff Scheduled</label>
+                        <input type="number" name="staff_scheduled" id="staff_scheduled"
+                               min="1" value="{{ record.staff_scheduled }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="monthly_capacity">Monthly Capacity</label>
+                        <input type="number" name="monthly_capacity" id="monthly_capacity"
+                               min="1" value="{{ record.monthly_capacity }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="service_visits">Service Visits</label>
+                        <input type="number" name="service_visits" id="service_visits"
+                               min="0" value="{{ record.service_visits }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="appointments_booked">Appointments Booked</label>
+                        <input type="number" name="appointments_booked" id="appointments_booked"
+                               min="0" value="{{ record.appointments_booked }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="no_shows">No-Shows</label>
+                        <input type="number" name="no_shows" id="no_shows"
+                               min="0" value="{{ record.no_shows }}" required>
+                    </div>
+                </div>
+                <div style="margin-top: 14px;">
+                    <button type="submit">Save Changes</button>
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
