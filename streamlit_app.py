@@ -72,7 +72,7 @@ col3.metric(
 
 st.subheader("Capacity vs Demand & Utilization Chart")
 if records:
-    st.image(STATIC_CHART_PATH, use_column_width=True)
+    st.image(STATIC_CHART_PATH)
 else:
     st.info("No records match the current filter.")
 
